@@ -32,6 +32,10 @@ uuid = { version = "1", features = ["v4"] }
 # The engine that runs extensions. See `src/extensions`.
 rquickjs = { version = "0.15", default-features = false, features = ["std"] }
 
+# rquickjs ships no ready bindings for the Windows 7 targets, so generate them there.
+[target.'cfg(target_vendor = "win7")'.dependencies]
+rquickjs = { version = "0.15", default-features = false, features = ["std", "bindgen"] }
+
 [target.'cfg(windows)'.dependencies]
 cpal = "0.18"
 windows = { version = "0.62.2", features = ["Win32_Media_Audio", "Win32_Media_MediaFoundation", "Win32_System_Com", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_UI_Shell", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_System_WinRT", "Win32_Storage_FileSystem", "Media", "Foundation", "Globalization", "Storage_Streams", "Win32_Security", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi"] }
