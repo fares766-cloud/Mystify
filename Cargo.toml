@@ -17,6 +17,8 @@ license = "MIT"
 # Symphonia 0.6 has none either, so this goes with the move there.
 [patch.crates-io]
 symphonia-codec-vorbis = { path = "vendor/symphonia-codec-vorbis" }
+# Keeps combase.dll out of the Windows 7 build, see `vendor/windows-link/src/lib.rs`.
+windows-link = { path = "vendor/windows-link" }
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }

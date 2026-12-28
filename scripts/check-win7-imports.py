@@ -5,7 +5,8 @@ import pefile
 
 # DLLs that Windows 7 lacks altogether, by the start of their names.
 MISSING_DLLS = ("api-ms-win-core-winrt", "api-ms-win-core-synch-l1-2", "api-ms-win-core-path",
-                "api-ms-win-shcore", "bcryptprimitives", "combase", "d3d12")
+                "api-ms-win-shcore", "bcryptprimitives", "combase", "d3d12",
+                "vcruntime", "api-ms-win-crt")
 # Functions newer than Windows 7 inside DLLs that it does have.
 MISSING_FUNCTIONS = {"GetSystemTimePreciseAsFileTime", "GetDpiForWindow", "GetDpiForSystem",
                      "GetSystemMetricsForDpi", "AdjustWindowRectExForDpi", "SetThreadDescription",
