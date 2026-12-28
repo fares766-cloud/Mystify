@@ -87,8 +87,21 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: win7
+      # YY-Thunks stands in for the newer Windows functions that dependencies import directly.
+      - name: Get YY-Thunks
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/Chuyu-Team/YY-Thunks/releases/download/v1.1.7/YY-Thunks-Objs.zip -OutFile thunks.zip
+          if ((Get-FileHash thunks.zip -Algorithm SHA256).Hash -ne 'c3066f3f074ebc2a89b2def5f427bdea238dee17349d2bab579af519781691ab') { throw 'YY-Thunks checksum' }
+          Expand-Archive thunks.zip -DestinationPath thunks
+          $obj = (Resolve-Path thunks/objs/x64/YY_Thunks_for_Win7.obj).Path
+          "RUSTFLAGS=--cfg windows_slim_errors -C link-arg=$obj" >> $env:GITHUB_ENV
       - name: Build
         run: cargo +nightly build --locked --release -p mystify -Z build-std --target x86_64-win7-windows-msvc
+      - name: Check what it imports
+        run: |
+          pip install pefile
+          python scripts/check-win7-imports.py target/x86_64-win7-windows-msvc/release/Mystify.exe
       - name: Package
         shell: pwsh
         run: ./scripts/package-windows.ps1 -ExePath target/x86_64-win7-windows-msvc/release/Mystify.exe -Tag Win7
