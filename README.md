@@ -35,6 +35,7 @@ Everything you expect from a daily music player lives in one native window: your
 ## Getting Started
 
 1. Download **`Mystify-*-Setup.exe`** (Windows installer) or **`Mystify-*-Portable.exe`** (standalone, no install required) from [GitHub Releases](https://github.com/Angelydapeely56/Mystify/releases/latest).
+   **Windows 7 (experimental):** releases built after this change also include **`Mystify-*-Win7-Setup.exe`** and **`Mystify-*-Win7-Portable.exe`**. They have not been tested on a real Windows 7 machine yet, need a GPU driver with Vulkan support, and have no Windows media controls.
 2. *(Optional)* Windows builds are currently unsigned. You can verify your download against **`SHA256SUMS.txt`** on the release page:
    ```powershell
    Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mystify-0.9.2-Setup.exe'

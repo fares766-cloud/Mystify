@@ -68,7 +68,9 @@ fn checksum_from_sums(text: &str, asset: &str) -> Option<String> {
 
 #[cfg(target_os = "windows")]
 fn asset_name(version: &str) -> String {
-    format!("Mystify-{version}-Portable.exe")
+    // The Windows 7 build must update to itself: the normal one does not start there.
+    let tag = if cfg!(target_vendor = "win7") { "-Win7" } else { "" };
+    format!("Mystify-{version}{tag}-Portable.exe")
 }
 
 /// `APPIMAGE` is inherited, so it can belong to the program that started us.
