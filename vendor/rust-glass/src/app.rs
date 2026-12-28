@@ -625,7 +625,13 @@ impl<A: App> Host<A> {
         // Prefer the native DX12 stack on Windows, then Vulkan, then WARP.
         // Some third-party Vulkan drivers crash while creating the device even
         // though DX12 works, so DX12 is the safer default.
-        let (gpu, surface) = if cfg!(windows) && std::env::var_os("WGPU_BACKEND").is_none() {
+        let (gpu, surface) = if cfg!(target_vendor = "win7") && std::env::var_os("WGPU_BACKEND").is_none() {
+            // A Vulkan driver if there is one, else OpenGL. The message keeps both reasons.
+            open(Gpu::instance_for(wgpu::Backends::VULKAN), false).or_else(|vk| {
+                open(Gpu::instance_for(wgpu::Backends::GL), false)
+                    .map_err(|gl| format!("no usable graphics adapter.\nVulkan: {vk}\nOpenGL: {gl}"))
+            })?
+        } else if cfg!(windows) && std::env::var_os("WGPU_BACKEND").is_none() {
             let dx = open(Gpu::instance_for(wgpu::Backends::DX12), false);
             match dx {
                 Ok((gpu, surface)) if gpu.adapter.get_info().device_type != wgpu::DeviceType::Cpu => {
